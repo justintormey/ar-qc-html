@@ -1,6 +1,6 @@
 {
   "name": "ar-qc-html",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AR QC Station — browser-based HUD demo for AR smart glasses (HTML / Three.js / WebRTC). Pairs with the native Android sibling project for full camera + ML.",
   "type": "module",
   "scripts": {

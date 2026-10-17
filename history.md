@@ -22,6 +22,14 @@ Both demos share the WebRTC transport, the Room PIN landing page, the deploy pip
 
 ## Decisions worth recording
 
+### Analytics moved to self-hosted GoatCounter (2026-10-17)
+
+Supersedes the 2026-06-10 Plausible entry below (kept as written for the record). The owner retired Plausible CE on jmini on 2026-10-17 and replaced it with GoatCounter v2.7.0, a single Go binary on SQLite running natively on jmini (LaunchDaemon `com.homeserver.goatcounter`, no Docker; Colima is retired), still served at `https://ugh.8a9s.com` through the same Cloudflare Tunnel. All Plausible history was imported into GoatCounter.
+
+What changed here (v0.2.1): the Plausible tag in the root `index.html` head was replaced with the standard two-line GoatCounter snippet, an inline `window.goatcounter` path callback followed by `https://ugh.8a9s.com/count.js` posting to `https://ugh.8a9s.com/count`. The callback reports paths as `/<hostname-without-www><pathname>` with query strings and fragments stripped (for this demo, `/demo.justintormey.com/ar-qc`), matching the imported history. One GoatCounter site covers every domain, so there is no `data-domain` any more. Still only the landing page is instrumented; the headset/controller/diag pages stay untouched for the same reasons as before.
+
+Trade-off accepted: GoatCounter has no equivalent of the Plausible `file-downloads.outbound-links` script variant, so outbound clicks to the GitHub repo / `ar-qc-android` are no longer tracked automatically. No CSP exists on this site (none in the repo, none in the live CloudFront response headers), so the inline config script needs no workaround. GoatCounter's `count.js` ignores localhost/LAN hosts, so `npm run dev` previews are not counted. Still cookieless, no PII, no consent banner.
+
 ### Privacy-respecting analytics added (2026-06-10)
 
 The demo now reports to the shared `demo.justintormey.com` Plausible site. We added a self-hosted Plausible Community Edition snippet to the root `index.html` head — `data-domain="demo.justintormey.com"`, enhanced variant `https://ugh.8a9s.com/js/script.file-downloads.outbound-links.js`. The demo is served at `demo.justintormey.com/ar-qc/`, a subpath of that single site.
@@ -77,6 +85,7 @@ Multiple early bug reports turned out to be the same root cause: someone opened 
 
 ## Current state
 
+- **Version:** v0.2.1 (2026-10-17). Analytics: self-hosted GoatCounter at `https://ugh.8a9s.com` on the landing page only (Plausible retired 2026-10-17).
 - **QC state machine** (`src/demo.js`): five scenes — `Welcome` / `Scanning` / `VerdictA` / `VerdictB` / `VerdictC` / `Complete`.
 - **Builder state machine** (`src/builder.js`): six scenes — `Welcome` / `Instructions(A|B|C)` / `Scanning` / `VerdictPass(part)` / `VerdictFail(part)` / `Complete`. Added as a sibling demo after QC shipped.
 - QC controller has six buttons: SCAN (primary), PART A/B/C, End Demo, Reset. Builder controller has eight: SCAN, PASS A/B/C, FAIL A/B/C, End Demo, Reset.
