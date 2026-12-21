@@ -85,6 +85,8 @@ Multiple early bug reports turned out to be the same root cause: someone opened 
 
 ## Current state
 
+**Status check 2026-12-20:** shipped and live at demo.justintormey.com/ar-qc/, no feature work since May 2026. One open ask from elsewhere: a one-screen version (demo-home `introduce-every-thing`, task 3.4).
+
 - **Version:** v0.2.1 (2026-10-17). Analytics: self-hosted GoatCounter at `https://ugh.8a9s.com` on the landing page only (Plausible retired 2026-10-17).
 - **QC state machine** (`src/demo.js`): five scenes — `Welcome` / `Scanning` / `VerdictA` / `VerdictB` / `VerdictC` / `Complete`.
 - **Builder state machine** (`src/builder.js`): six scenes — `Welcome` / `Instructions(A|B|C)` / `Scanning` / `VerdictPass(part)` / `VerdictFail(part)` / `Complete`. Added as a sibling demo after QC shipped.
